@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOVE U NAZ</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(-120deg, #0f0520, #1a0a2e, #2d0b52);
+            background-size: 300% 300%;
+            animation: bgMove 15s ease-in-out infinite;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        @keyframes bgMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            height: 486px;
+            width: 864px;
+            padding: 30px 50px;
+            border-radius: 20px;
+            border: 8px solid black;
+            background: linear-gradient(
+                135deg,
+                #240046,
+                #3c096c,
+                #5a189a,
+                #7b2cbf
+            );
+            background-size: 200% 200%;
+            animation: innerMove 12s ease-in-out infinite;
+            box-shadow: 
+                0 0 40px rgba(0, 0, 0, 0.4),
+                0 0 80px rgba(123, 44, 191, 0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, #ff00cc, #3333ff, #00ffcc, #ffcc00);
+            background-size: 400% 400%;
+            animation: borderGlow 8s ease-in-out infinite;
+            z-index: -1;
+            border-radius: 30px;
+            filter: blur(10px);
+            opacity: 0.7;
+        }
+
+        @keyframes borderGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes innerMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .message {
+            color: #f8f9fa;
+            font-size: 42px;
+            font-weight: 600;
+            text-align: center;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            transition: all 0.6s ease;
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+            max-width: 80%;
+        }
+
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff4081;
+            transform: rotate(45deg);
+            animation: float 6s ease-in-out infinite;
+            opacity: 0.7;
+        }
+
+        .heart:before,
+        .heart:after {
+            content: '';
+            width: 20px;
+            height: 20px;
+            background: #ff4081;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .heart:before {
+            top: -10px;
+            left: 0;
+        }
+
+        .heart:after {
+            top: 0;
+            left: -10px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(45deg); }
+            50% { transform: translateY(-20px) rotate(45deg); }
+        }
+
+        .language-indicator {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            color: #e0aaff;
+            font-size: 14px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 5px 10px;
+            border-radius: 10px;
+        }
+
+        .title {
+            position: absolute;
+            top: 20px;
+            color: #e0aaff;
+            font-size: 50px;
+            font-weight: 500;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="title">Nazım için:3</div>
+        <div class="message" id="coolText"></div>
+        <div class="language-indicator" id="languageIndicator"></div>
+    </div>
+
+    <script>
+        const phrases = [
+            { text: "I love you <3", lang: "English" },
+            { text: "Я тебя люблю <3", lang: "Russian" },
+            { text: "Seni seviyorum <3", lang: "Turkish" },
+            { text: "Te amo <3", lang: "Spanish" },
+            { text: "Je t'aime <3", lang: "French" },
+            { text: "Ich liebe dich <3", lang: "German" },
+            { text: "Seni çok seviyorum <3", lang: "Turkish (emphasized)" },
+            { text: "Ya lyublyu tebya <3", lang: "Russian (translit)" },
+            { text: "Ti amo <3", lang: "Italian" },
+            { text: "Eu te amo <3", lang: "Portuguese" },
+            { text: "愛してる <3", lang: "Japanese" },
+            { text: "사랑해 <3", lang: "Korean" },
+            { text: "我爱你 <3", lang: "Chinese (Simplified)" },
+            { text: "Ik hou van jou <3", lang: "Dutch" },
+            { text: "Jeg elsker dig <3", lang: "Danish" },
+            { text: "Kocham cię <3", lang: "Polish" },
+            { text: "Te iubesc <3", lang: "Romanian" },
+            { text: "Σ' αγαπώ <3", lang: "Greek" },
+            { text: "Te quiero <3", lang: "Spanish (alternate)" },
+            { text: "Ani ohev otach <3", lang: "Hebrew (male to female)" },
+            { text: "Ani ohevet otcha <3", lang: "Hebrew (female to male)" },
+            { text: "Nakupenda <3", lang: "Swahili" },
+            { text: "Mahal kita <3", lang: "Filipino" },
+            { text: "Aishiteru <3", lang: "Japanese (alternate)" }
+        ];
+
+        let i = 0;
+        const el = document.getElementById("coolText");
+        const langIndicator = document.getElementById("languageIndicator");
+
+       
+        function createHearts() {
+            const container = document.querySelector('.container');
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.opacity = 0.3 + Math.random() * 0.4;
+                container.appendChild(heart);
+            }
+        }
+
+      
+        function changeText() {
+            i = (i + 1) % phrases.length;
+            el.style.opacity = 0;
+            el.style.transform = 'translateY(20px)';
+
+            setTimeout(() => {
+                el.textContent = phrases[i].text;
+                langIndicator.textContent = phrases[i].lang;
+                el.style.opacity = 1;
+                el.style.transform = 'translateY(0)';
+            }, 300);
+        }
+
+       
+        createHearts();
+        el.textContent = phrases[0].text;
+        langIndicator.textContent = phrases[0].lang;
+        
+      
+        setInterval(changeText, 2500);
+    </script>
+</body>
+</html>
